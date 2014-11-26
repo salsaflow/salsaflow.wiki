@@ -94,7 +94,7 @@ becomes
 ```
 --- v: 1.2.3 --- + --- v: 1.3.0 --- { trunk }
                   \
-                   + --- v: 1.2.3 --- { client, tag: v1.2.3 }
+                   + --- v: 1.2.3 --- { staging, tag: v1.2.3 }
 ```
 
 after calling `review stage`.
