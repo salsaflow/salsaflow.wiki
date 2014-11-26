@@ -6,6 +6,12 @@ These stories are then from time to time grouped into releases that can be, well
 
 # Stories #
 
+In this section we describe how to implement stories as inserted in the issue tracker.
+
+## Starting a Story ##
+
+Step 0, someone has to add a story into the issue tracker so that someone else can start working on it. Once such a story is there, people can call `salsaflow story start` to start working on the chosen story. This command asks a few questions and then it assigns you to the story and marks the story as started in the issue tracker. It will also create a feature branch for you unless you explicitly tell it not to.
+
 # Releases #
 
-## Hotfix Releases ##
+## Hotfixes ##
