@@ -8,7 +8,7 @@ Anyway, on this page we describe a high-level overview of the development workfl
 
 # Stories #
 
-In this section we describe how to implement stories as inserted in the issue tracker.
+In this section we describe how to implement the stories listed in the issue tracker.
 
 ## Starting a Story ##
 
