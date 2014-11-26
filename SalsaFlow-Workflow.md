@@ -96,7 +96,7 @@ becomes
 ```
 --- v: 1.2.0 --- + --- v: 1.3.0 --- { trunk }
                   \
-                   + --- v: 1.2.0 --- { stage, tag: v1.2.0 }
+                   + --- v: 1.2.0 --- { tag: v1.2.0, stage }
 ```
 
 after calling `review stage`.
@@ -110,7 +110,7 @@ So,
 ```
 --- v: 1.2.0 --- + --- v: 1.3.0 --- { trunk }
                   \
-                   + --- v: 1.2.0 --- { stage, tag: v1.2.0 }
+                   + --- v: 1.2.0 --- { tag: v1.2.0, stage }
 ```
 
 becomes
@@ -118,7 +118,7 @@ becomes
 ```
 --- v: 1.2.0 --- + --- v: 1.3.0 ---------------------------- + --- v: 1.4.0 --- { trunk }
                   \                                           \
-                   + --- v: 1.2.0 --- { tag: v1.2.0, master }  + --- v: 1.3.0 --- {stage, tag: v1.3.0 }
+                   + --- v: 1.2.0 --- { tag: v1.2.0, master }  + --- v: 1.3.0 --- { tag: v1.3.0, stage }
 ```
 
 after calling `release deploy`.
