@@ -123,6 +123,6 @@ becomes
 
 after calling `release deploy`.
 
-It is obviously not possible deploy a tag that has not been accepted by the client yet.
+It is not possible deploy a tag that has not been accepted by the client yet, unless you force that explicitly using a command line flag.
 
 ## Hotfixes ##
