@@ -8,7 +8,7 @@ Anyway, on this page we describe a high-level overview of the development workfl
 
 # Stories #
 
-In this section we describe how to implement the stories listed in the issue tracker.
+This subsection describes how to implement the stories listed in the issue tracker.
 
 ## Starting a Story ##
 
@@ -50,5 +50,31 @@ An exemplar scenario can be that when all story commits for the given story are 
 But in any case, the command line tool is not handling this step.
 
 # Releases #
+
+This subsection describes how to handle releases.
+
+## Versioning ##
+
+Every release is associated with certain version string. This version string is being stored in the project repository. They way it is stored and retrieved depends on the project type and it can be configured using custom scripts.
+
+## Starting a Release ##
+
+`release start` can be used to start a new release. This means that a new release branch is cut off the trunk branch and the version string on the trunk branch is set to the version string of the future release.
+
+So,
+
+```
+trunk ----- version 1.2.3 -----
+```
+
+becomes
+
+```
+trunk ----- version 1.2.3 ----- + ----- version 1.3.0 -----
+                                 \
+release                           + ----- version 1.2.3 ------
+```
+
+after calling `salsaflow release start`.
 
 ## Hotfixes ##
