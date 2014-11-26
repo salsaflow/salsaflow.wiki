@@ -21,7 +21,7 @@ Well, it's not all that simply, but it's reasonably simple.
 SalsaFlow is a bit opinionated about how to do code review. It's commit based, which means that you will be creating a review request for every commit you created. There are a few basic ways how to post code review with SalsaFlow, not counting all the command flags:
 
 1. `salsaflow review post -parent=BRANCH` will take all commits from the tip of the current branch up to `BRANCH` and create a review request for every commit in this range.
-2. `salsaflow review post REFERENCE` will create a single review request for `REFERENCE`.
+2. `salsaflow review post REFERENCE` will create a review request for `REFERENCE`.
 3. `salsaflow review post` will create a review request for `HEAD`, i.e. the tip of the current branch.
 
 # Releases #
