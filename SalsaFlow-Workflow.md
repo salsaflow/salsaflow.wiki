@@ -14,9 +14,15 @@ So, let's say that someone created a story in the issue tracker. Once such a sto
 
 ## Posting a Code Review Request ##
 
-Code review is a compulsory step in the development process right now. You cannot disable it. So, once your story is finished, you are expected to post a review request for your changes.
+Code review is a compulsory step in the development process right now. You cannot disable it. So, once your story is finished, you are expected to post a review request for your changes with `salsaflow review post`.
 
 Well, it's not all that simply, but it's reasonably simple.
+
+SalsaFlow is a bit opinionated about how to do code review. It's commit based, which means that you will be creating a review request for every commit you created. There are a few basic ways how to post code review with SalsaFlow, not counting all the command flags:
+
+1. `salsaflow review post -parent=BRANCH`
+2. `salsaflow review post REFERENCE`
+3. `salsaflow review post`
 
 # Releases #
 
