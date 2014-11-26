@@ -10,7 +10,7 @@ In this section we describe how to implement stories as inserted in the issue tr
 
 ## Starting a Story ##
 
-Step 0, someone has to add a story into the issue tracker so that someone else can start working on it. Once such a story is there, people can call `salsaflow story start` to start working on the chosen story. This command asks a few questions and then it assigns you to the story and marks the story as started in the issue tracker. It will also create a feature branch for you unless you explicitly tell it not to.
+So, let's say that someone created a story in the issue tracker. Once such a story is there, people can call `salsaflow story start` to start working on the chosen story. This command asks a few questions and then it assigns you to the story and marks the story as started in the issue tracker. It will also create a feature branch for you unless you explicitly tell it not to.
 
 # Releases #
 
