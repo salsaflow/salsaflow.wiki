@@ -26,7 +26,7 @@ SalsaFlow is a bit opinionated about how to do code review. It's commit based, w
 
 See the command help for `review post` for all the flags available.
 
-## Commit Message Tags ##
+### Commit Message Tags ###
 
 Now, for a commit to be compatible with SalsaFlow, it must fulfil some requirements. Namely, there must be some special tags present in every commit message:
 
@@ -35,7 +35,7 @@ Now, for a commit to be compatible with SalsaFlow, it must fulfil some requireme
 
 Now, to explain why this is being mentioned here. `review post` is checking for `Story-Id` tag and if it is not present in the commit message, it fetches stories from the issue tracker and asks the user to choose what story to assign the commit to. Only after all relevant commits are accompanied with a valid story ID are the review requests created.
 
-## To Merge or Not to Merge ##
+### To Merge or Not to Merge ###
 
 `review post` is not doing any git manipulation except the fact that is rewrites the commit messages from time to time. This means that the changes staged in the code review tool are not merged and/or pushed. This makes it possible to do either pre-commit (or rather pre-merge) or post-commit (or post-merge) review, i.e. the changes are reviewed before merging into trunk.
 
