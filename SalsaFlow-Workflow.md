@@ -84,17 +84,17 @@ Staging a release means that the stories associated with the given release are t
 So,
 
 ```
---- version 1.2.3 --- + --- version 1.3.0 --- { trunk }
-                       \
-                        + --- version 1.2.3 ---- { release }
+--- v: 1.2.3 --- + --- v: 1.3.0 --- { trunk }
+                  \
+                   + --- v: 1.2.3 ---- { release }
 ```
 
 becomes
 
 ```
---- version 1.2.3 --- + --- version 1.3.0 --- { trunk }
-                       \
-                        + --- version 1.2.3 --- { client, tag: v1.2.3 }
+--- v: 1.2.3 --- + --- v: 1.3.0 --- { trunk }
+                  \
+                   + --- v: 1.2.3 --- { client, tag: v1.2.3 }
 ```
 
 after calling `review stage`.
