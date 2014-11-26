@@ -4,7 +4,7 @@ First of all, SalsaFlow is a command line utility that can be used by software d
 
 However, SalsaFlow is not only a command line utility, it also embodies a software development workflow. Since the command line tool communicates with multiple services (e.g. the issue tracker, the code review tool), these interactions must be specified and implemented as well and there is no other way than to do this in an opinionated way. SalsaFlow is modular, though, so there is nothing preventing people from coming up with their own opinions (and SalsaFlow modules).
 
-# Git Branching Model #
+# Branching Model #
 
 Version control is one of the most important aspects of every development workflow. You always have to choose what branching model to follow.
 
