@@ -37,7 +37,7 @@ Now, to explain why this is being mentioned here. `review post` is checking for 
 
 ## To Merge or Not to Merge ##
 
-`review post` is not doing any git manipulation except the fact that is rewrites the commit messages from time to time. This means that the changes staged in the code review tool are not merged and/or pushed. This makes it possible to even do pre-commit (or rather pre-merge) review.
+`review post` is not doing any git manipulation except the fact that is rewrites the commit messages from time to time. This means that the changes staged in the code review tool are not merged and/or pushed. This makes it possible to do either pre-commit (or rather pre-merge) or post-commit (or post-merge) review, i.e. the changes are reviewed before merging into trunk.
 
 # Releases #
 
