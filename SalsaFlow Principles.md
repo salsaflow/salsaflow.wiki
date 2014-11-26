@@ -14,7 +14,7 @@ In case you are interested in how Facebook does things, you can watch Chuck Ross
 
 # Integrations #
 
-SalsaFlow is not only calling Git commands, it also interacts with various 3rd party services. These [integrations](https://github.com/salsaflow/salsaflow/wiki/Integrations) are implemented as modules. Since SalsaFlow is written in Go, all available modules are always compiled and linked into the executable, but only one module for every kind of integration is instantiated at a time depending on the local configuration file.
+SalsaFlow is not only calling Git commands, it also interacts with various 3rd party services. These integrations are implemented as [modules](https://github.com/salsaflow/salsaflow/wiki/Modules). Since SalsaFlow is written in Go, all available modules are always compiled and linked into the executable, but only one module for every kind of integration is instantiated at a time depending on the local configuration file.
 
 # SalsaFlow Workflow #
 
