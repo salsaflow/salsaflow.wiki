@@ -64,17 +64,39 @@ Every release is associated with certain version string. This version string is 
 So,
 
 ```
-trunk ----- version 1.2.3 -----
+----- version 1.2.3 ----- { trunk }
 ```
 
 becomes
 
 ```
-trunk ----- version 1.2.3 ----- + ----- version 1.3.0 -----
-                                 \
-release                           + ----- version 1.2.3 ------
+----- version 1.2.3 ----- + ----- version 1.3.0 ----- { trunk }
+                           \
+                            + ----- version 1.2.3 ------ { release }
 ```
 
 after calling `salsaflow release start`.
+
+## Staging a Release ##
+
+Staging a release means that the stories associated with the given release are tested and the release can be staged for (client) acceptance. SalsaFlow check all the required conditions, otherwise the staging step is rejected. Anyway, during staging the release branch is tagged with the relevant version string and deleted, the staging branch is reset to point to the newly created tag and the tag and the staging branch are pushed to the remote repository to trigger deployment.
+
+So,
+
+```
+----- version 1.2.3 ----- + ----- version 1.3.0 ----- { trunk }
+                           \
+                            + ----- version 1.2.3 ------ { release }
+```
+
+becomes
+
+```
+----- version 1.2.3 ----- + ----- version 1.3.0 ----- { trunk }
+                           \
+                            + ----- version 1.2.3 ------ { client, tag: v1.2.3 }
+```
+
+after calling `review stage`.
 
 ## Hotfixes ##
