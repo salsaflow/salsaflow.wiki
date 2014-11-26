@@ -4,7 +4,7 @@ First of all, SalsaFlow is a command line utility that can be used by software d
 
 However, SalsaFlow is not only a command line utility, it also embodies a software development workflow. Since the command line tool communicates with multiple services (e.g. the issue tracker, the code review tool), these interactions must be specified and implemented as well and there is no other way than to do this in an opinionated way. SalsaFlow is modular, though, so there is nothing preventing people from coming up with their own opinions (and SalsaFlow modules).
 
-# Git Workflow #
+# Git Branching Model #
 
 Version control is one of the most important aspects of every development workflow. You always have to choose what branching model to follow.
 
@@ -15,3 +15,7 @@ In case you are interested in how Facebook does things, you can watch Chuck Ross
 # Integrations #
 
 SalsaFlow is not only calling Git commands, it also interacts with various 3rd party services. These [integrations](https://github.com/salsaflow/salsaflow/wiki/Integrations) are implemented as modules. Since SalsaFlow is written in Go, all available modules are always compiled and linked into the executable, but only one module for every kind of integration is instantiated at a time depending on the local configuration file.
+
+# SalsaFlow Workflow #
+
+To learn more about how to actually use SalsaFlow to develop software, check [SalsaFlow Workflow](https://github.com/salsaflow/salsaflow/wiki/Salsaflow-Workflow).
