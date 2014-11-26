@@ -64,39 +64,65 @@ Every release is associated with certain version string. This version string is 
 So,
 
 ```
---- version 1.2.3 --- { trunk }
+--- version 1.2.0 --- { trunk }
 ```
 
 becomes
 
 ```
---- version 1.2.3 --- + --- version 1.3.0 --- { trunk }
+--- version 1.2.0 --- + --- version 1.3.0 --- { trunk }
                        \
-                        + --- version 1.2.3 ---- { release }
+                        + --- version 1.2.0 ---- { release }
 ```
 
 after calling `salsaflow release start`.
 
+`release start` auto-increments the version number when not told which one to use next. Incrementing a version number means that the patch part is reset to 0 and the minor part is incremented.
+
 ## Staging a Release ##
 
-Staging a release means that the stories associated with the given release are tested and the release can be staged for (client) acceptance. SalsaFlow check all the required conditions, otherwise the staging step is rejected. Anyway, during staging the release branch is tagged with the relevant version string and deleted, the staging branch is reset to point to the newly created tag and the tag and the staging branch are pushed to the remote repository to trigger deployment.
+Staging a release means that the stories associated with the given release are tested and the release can be staged for (client) acceptance. During staging process, the release branch is tagged with the relevant version string and deleted, the staging branch is reset to point to the newly created tag and the tag and the staging branch are pushed to the remote repository to potentially trigger deployment to the staging environment.
 
 So,
 
 ```
---- v: 1.2.3 --- + --- v: 1.3.0 --- { trunk }
+--- v: 1.2.0 --- + --- v: 1.3.0 --- { trunk }
                   \
-                   + --- v: 1.2.3 ---- { release }
+                   + --- v: 1.2.0 ---- { release }
 ```
 
 becomes
 
 ```
---- v: 1.2.3 --- + --- v: 1.3.0 --- { trunk }
+--- v: 1.2.0 --- + --- v: 1.3.0 --- { trunk }
                   \
-                   + --- v: 1.2.3 --- { stage, tag: v1.2.3 }
+                   + --- v: 1.2.0 --- { stage, tag: v1.2.0 }
 ```
 
 after calling `review stage`.
+
+## Deploying or Releasing the Release ##
+
+Even though `release stage` effectively closes the release branch, it does not close the release. `release deploy` can be used to close the stories in the issue tracker and reset the production branch to point to git tag of your choice. The production branch is then pushed to the remote repository to potentially trigger deployment to the production.
+
+So,
+
+```
+--- v: 1.2.0 --- + --- v: 1.3.0 --- { trunk }
+                  \
+                   + --- v: 1.2.0 --- { stage, tag: v1.2.0 }
+```
+
+becomes
+
+```
+--- v: 1.2.0 --- + --- v: 1.3.0 ---------------------------- + --- v: 1.4.0 --- { trunk }
+                  \                                           \
+                   + --- v: 1.2.0 --- { tag: v1.2.0, master }  + --- v: 1.3.0 --- {stage, tag: v1.3.0 }
+```
+
+after calling `release deploy`.
+
+It is obviously not possible deploy a tag that has not been accepted by the client yet.
 
 ## Hotfixes ##
