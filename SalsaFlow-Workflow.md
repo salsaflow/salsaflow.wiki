@@ -4,6 +4,8 @@ SalsaFlow workflow is based on the idea that there are stories (or issues, or ti
 
 These stories are then from time to time grouped into releases that can be, well, released and deployed. You need to make the client happy, right?
 
+Anyway, on this page we describe a high-level overview of the development workflow. We mention various 3rd party services such as the issue tracker and the code review tool without giving too many details. That is because it actually depends on what module (= what issue tracker and what code review tool) you are using.
+
 # Stories #
 
 In this section we describe how to implement stories as inserted in the issue tracker.
