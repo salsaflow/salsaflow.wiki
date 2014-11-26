@@ -39,6 +39,14 @@ Now, to explain why this is being mentioned here. `review post` is checking for 
 
 `review post` is not doing any git manipulation except the fact that is rewrites the commit messages from time to time. This means that the changes staged in the code review tool are not merged and/or pushed. This makes it possible to do either pre-commit (or rather pre-merge) or post-commit (or post-merge) review, i.e. the changes are reviewed before merging into trunk.
 
+## Finishing a Story ##
+
+The command line tool does not really dictates what it means to finish a story. There is no command for it. This step happens more in the code review tool and the issue tracker, and that is where it should be implemented, for example by using webhooks.
+
+An exemplar scenario can be that when all story commits for the given story are reviewed, the story is passed on to the QA department, which then tests the implementation and either returns the story or passes it on for deployment/client acceptance.
+
+But in any case, the command line tool is not handling this step.
+
 # Releases #
 
 ## Hotfixes ##
