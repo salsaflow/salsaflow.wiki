@@ -11,3 +11,7 @@ Version control is one of the most important aspects of every development workfl
 In case of SalsaFlow, it is [Trunk Based Development](http://paulhammant.com/2013/04/05/what-is-trunk-based-development/) (or **TBD** for short). Don't even try to read further unless you understand what TBD is about. Although SalsaFlow is doing quite a bit more than just calling Git, the Git workflow is at the core of almost all SalsaFlow commands.
 
 In case you are interested in how Facebook does things, you can watch Chuck Rossi giving a very interesting talk at [InfoQ](http://www.infoq.com/presentations/Facebook-Release-Process).
+
+# Integrations #
+
+SalsaFlow is not only calling Git commands, it also interacts with various 3rd party services. These [integrations](https://github.com/salsaflow/salsaflow/wiki/Integrations) are implemented as modules. Since SalsaFlow is written in Go, all available modules are always compiled and linked into the executable, but only one module for every kind of integration is instantiated at a time depending on the local configuration file.
