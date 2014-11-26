@@ -21,8 +21,62 @@ In this subsection we list the supported modules together with the additional co
 
 ### Type: Issue Tracker ###
 
+The issue tracker module represents, guess what, the issue tracker the project is using. The relevant interface can be found in `modules/common/issue_tracker.go`.
+
 #### JIRA ####
+
+Implemented in `modules/jira`.
+
+To activate this module, put the following config into the **local** configuration file:
+
+```yaml
+issue_tracker: "jira"
+jira:
+  server_url: "https://jira.example.com"
+  project_key: "SF"
+```
+
+where
+
+* `server_url` is the URL that can be used to access JIRA, and
+* `project_key` is the JIRA project key that the repository is associated with.
+
+The **global** configuration file must then contain the following additional config:
+
+```yaml
+jira:
+  credentials:
+    - server_prefix: jira.example.com
+      username: "username"
+      password: "secret"
+```
+
+where
+
+* `server_prefix` is being used to bind credentials to JIRA instance.
+   The URL scheme is not being used for matching, hence `jira.example.com`.
+   You can specify multiple records, the longest match wins.
+* `username` is the JIRA username to be used for the given JIRA instance, and
+* `password` is the JIRA password to be used for the given JIRA instance.
+
+As apparent from the example, there can be multiple server records in the file.
 
 ### Type: Code Review Tool ###
 
+The code review module represents the code review tool the project is using. The relevant interface can be found in `modules/common/code_review_tool.go`.
+
 #### Review Board ####
+
+Implemented in `modules/reviewboard`.
+
+To activate this module, put the following config into the **local** configuration file:
+
+```yaml
+code_review_tool: "review_board"
+review_board:
+  server_url: "https://review.example.com"
+```
+
+where
+
+* `server_url` is the URL that can be used to access Review Board.
