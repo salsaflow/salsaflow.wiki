@@ -64,15 +64,15 @@ Every release is associated with certain version string. This version string is 
 So,
 
 ```
------ version 1.2.3 ----- { trunk }
+--- version 1.2.3 --- { trunk }
 ```
 
 becomes
 
 ```
------ version 1.2.3 ----- + ----- version 1.3.0 ----- { trunk }
-                           \
-                            + ----- version 1.2.3 ------ { release }
+--- version 1.2.3 --- + --- version 1.3.0 --- { trunk }
+                       \
+                        + --- version 1.2.3 ---- { release }
 ```
 
 after calling `salsaflow release start`.
@@ -84,17 +84,17 @@ Staging a release means that the stories associated with the given release are t
 So,
 
 ```
------ version 1.2.3 ----- + ----- version 1.3.0 ----- { trunk }
-                           \
-                            + ----- version 1.2.3 ------ { release }
+--- version 1.2.3 --- + --- version 1.3.0 --- { trunk }
+                       \
+                        + --- version 1.2.3 ---- { release }
 ```
 
 becomes
 
 ```
------ version 1.2.3 ----- + ----- version 1.3.0 ----- { trunk }
-                           \
-                            + ----- version 1.2.3 ------ { client, tag: v1.2.3 }
+--- version 1.2.3 --- + --- version 1.3.0 --- { trunk }
+                       \
+                        + --- version 1.2.3 --- { client, tag: v1.2.3 }
 ```
 
 after calling `review stage`.
