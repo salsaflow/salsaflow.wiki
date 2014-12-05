@@ -35,7 +35,7 @@ Now, for a commit to be compatible with SalsaFlow, it must fulfil some requireme
 * `Change-Id` tag is automatically inserted by a `commit-msg` hook that is bundled with SalsaFlow and installed transparently, not need to care about this. Change ID is just being used to be able to recognise when a commit is cherry-picked. In that case the commit hash changes, but change ID doesn't.
 * `Story-Id` tag must be inserted into the commit message to pair it with a story in the issue tracker. Every commit must contain this tag with a valid story ID. `unassigned` is a special valid tag value, but don't use it too often, please.
 
-Now, to explain why this is being mentioned here. `review post` is checking for `Story-Id` tag and if it is not present in the commit message, it fetches stories from the issue tracker and asks the user to choose what story to assign the commit to. Only after all relevant commits are accompanied with a valid story ID are the review requests created.
+Now, to explain why this is being mentioned here. `review post` is checking for `Story-Id` tag and if it is not present in the commit message, it fetches stories from the issue tracker and asks the user to choose what story to assign the commit to. SalsaFlow then amends the commit message to include the right `Story-Id` tag. Only after all relevant commits are accompanied with a valid story ID are the review requests created.
 
 ### To Merge or Not to Merge ###
 
