@@ -17,4 +17,4 @@ This section describes only the details important for understanding how SalsaFlo
 
 #### Code Review Links ####
 
-The story description is being used by the daemon to keep the links to the code review requests associated with the given story. Please do not modify the section in the description manually. You will definitely know what section it is when you see it.
+The story description is being used by the daemon to keep the links to the code review requests associated with the given story. Please do not modify this links section in the description manually. You will definitely recognise the links section when you see it.
