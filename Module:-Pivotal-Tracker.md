@@ -13,6 +13,7 @@ Abstract State    | Pivotal Tracker Story State
 ------------------+---------------------------
 Approved          | state:unstarted
 Being Implemented | state:started
+                  |   (state set by running `story start`)
 Implemented       | state:started label:implemented
                   |   (label:implemented added manually by the developer)
 Reviewed          | state:started label:reviewed
