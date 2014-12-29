@@ -1,3 +1,16 @@
 The issue tracker module available as `pivotal_tracker` can be used to integrate SalsaFlow with Pivotal Tracker. See the SalsaFlow README page for the SalsaFlow version you are using to learn how to enable it and set it up.
 
 ## Workflow ##
+
+This section describes only the details important for understanding how SalsaFlow interacts with Pivotal Tracker. Check the overall SalsaFlow [workflow](https://github.com/salsaflow/salsaflow/wiki/SalsaFlow-Workflow) to understand how these details fit into the big picture.
+
+### Stories ###
+
+* `story start` lists the stories that are _unstarted_. Once a story is picked up by the developer, it is moved into _started_, which corresponds to **Being Implemented** abstract state.
+* The **Implemented** state is represented by a story label, `implemented`, that is supposed to be inserted manually by the developer once the story is implemented, i.e. finished from the developer's point of view, but not reviewed nor verified.
+* When all review requests are accepted and the story is **Implemented**, another label, `reviewed`, is added to the story, thus moving it into **Reviewed**. A background server-side process takes care of this.
+* Once a story is verified by the QA team, the story is supposed to be labeled with `qa+`, thus marking it ready to be marked as **Tested**. In case the story fails testing, `qa-` is to be added together with a comment explaining the reason behind rejecting the story. The background server-side process will take care of deleting both `qa-` and `reviewed` to move the story back into **Being Implemented**.
+* In case the story is labeled with both `reviewed` and `qa+`, the background daemon will delete these labels and move the story into _finished_, which represents the **Tested** abstract state.
+* `release stage` moves the relevant stories into _delivered_, which corresponds to the **Staged** abstract state.
+* In case the story is moved to _accepted_ by the client, the story is simply, well, **Accepted**.
+* On the other hand, in case the story is moved into _rejected_ (or **Rejected**), the story stays in that state until restarted manually by the developer, which effectively moves it back into **Being Implemented**.
