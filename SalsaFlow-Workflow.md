@@ -39,7 +39,9 @@ Now, to explain why this is being mentioned here. `review post` is checking for 
 
 ### To Merge or Not to Merge ###
 
-`review post` is not doing any git manipulation except the fact that it rewrites the commit messages from time to time. This means that the changes staged in the code review tool are not merged and/or pushed. This makes it possible to do either pre-commit (or rather pre-merge) or post-commit (or post-merge) review, i.e. the changes are reviewed before merging into trunk.
+`review post` can but does not have to do any git manipulation except the fact that it rewrites the commit messages from time to time. This means that the changes staged in the code review tool does not have to be merged and/or pushed. This makes it possible to do either pre-commit (or rather pre-merge) or post-commit (or post-merge) review, i.e. the changes are reviewed before merging into trunk.
+
+You are always asked by SalsaFlow what to do next once the code review request is created. Don't be afraid and simply answer all the questions it asks.
 
 ## Finishing a Story ##
 
