@@ -26,7 +26,10 @@ SalsaFlow is a bit opinionated about how to do code review. It's commit based, w
 2. `salsaflow review post REFERENCE` will create a review request for `REFERENCE`.
 3. `salsaflow review post` will create a review request for `HEAD`, i.e. the tip of the current branch.
 
-See the command help for `review post` for all the flags available.
+See the command help for `review post` for all the flags available. The following flags will be, however, needed in any case:
+
+* `-update` can be used to update an existing review request before the code is pushed to the remote repository or merged to trunk. Use this flag only when you are able to amend the commit associated with the review request that is being updated. Post this amended commit when using `-update`, never post a new commit that you created to fix some issues after pushing to the remote repository. For this you should use the flag mentioned next.
+* `-fixes` is to be used to fix issues when the code has already been pushed upstream and it is not possible to amend changes in place. This creates a new review request that is linked to the one specified using this flag. This flag will be most probably used to fix code review issues when doing post-commit (post-merge) code review.
 
 ### Commit Message Tags ###
 
