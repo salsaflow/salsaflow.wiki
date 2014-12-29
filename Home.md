@@ -8,5 +8,5 @@ Welcome to the SalsaFlow wiki!
 
 ## Modules ##
 
-* [Pivotal Tracker](github.com/salsaflow/salsaflow/wiki/Module:-Pivotal-Tracker)
-* [JIRA](github.com/salsaflow/salsaflow/wiki/Module:-JIRA)
+* [Pivotal Tracker](https://github.com/salsaflow/salsaflow/wiki/Module:-Pivotal-Tracker)
+* [JIRA](https://github.com/salsaflow/salsaflow/wiki/Module:-JIRA)
