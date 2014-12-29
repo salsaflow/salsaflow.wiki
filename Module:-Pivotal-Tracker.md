@@ -14,3 +14,7 @@ This section describes only the details important for understanding how SalsaFlo
 * `release stage` moves the relevant stories into _delivered_, which corresponds to the **Staged** abstract state.
 * In case the story is moved to _accepted_ by the client, the story is simply, well, **Accepted**.
 * On the other hand, in case the story is moved into _rejected_ (or **Rejected**), the story stays in that state until restarted manually by the developer, which effectively moves it back into **Being Implemented**.
+
+#### Code Review Links ####
+
+The story description is being used by the daemon to keep the links to the code review requests associated with the given story. Please do not modify the section in the description manually. You will definitely know what section it is when you see it.
