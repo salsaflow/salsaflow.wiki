@@ -20,9 +20,11 @@ Reviewed          | state:started label:reviewed
                   |   (label:implemented removed by the daemon)
                   |   (label:reviewed added by the daemon)
 Passed Testing    | state:started label:reviewed,qa+
-                  |   (then move to Tested by the daemon)
+                  |   (label:qa+ added manually by the QA team)
+                  |   (then moved to Tested by the daemon)
 Failed Testing    | state:started label:reviewed,qa-
-                  |   (then move to Being Implemented by the daemon)
+                  |   (label:qa- added manually by the QA team)
+                  |   (then moved to Being Implemented by the daemon)
 Tested            | state:finished
 Staged            | state:delivered
                   |   (state set by running `release stage`)
