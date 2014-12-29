@@ -26,7 +26,7 @@ Failed Testing    | state:started label:reviewed,qa-
                   |   (label:qa- added manually by the QA team)
                   |   (then moved to Being Implemented by the daemon)
 Tested            | state:finished
-                  |   (state set by the daemon, transition from Passed Testing)
+                  |   (set by the daemon, transition from Passed Testing)
 Staged            | state:delivered
                   |   (state set by running `release stage`)
 Accepted          | state:accepted
