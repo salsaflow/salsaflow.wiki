@@ -52,3 +52,11 @@ Now, some useful comments follow to make the situation more clear:
 #### Code Review Links ####
 
 The story description is being used by the daemon to keep the links to the code review requests associated with the given story. Please do not modify this links section in the description manually. You will definitely recognise the links section when you see it.
+
+### Releases ###
+
+Stories are associated with a release by being labeled with `release-x.y.z` where `x.y.z` represents the release version string. You can either label stories manually to ensure they go into the specified release, or run `release start`, which appends the label to all stories that modified trunk since the previous release automatically.
+
+To be able to execute `release stage`, all associated stories must be **Tested**.
+
+To be able to execute `release deploy`, all associated stories must be **Accepted**.
