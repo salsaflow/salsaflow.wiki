@@ -2,9 +2,37 @@ The issue tracker module available as `pivotal_tracker` can be used to integrate
 
 ## Workflow ##
 
-This section describes only the details important for understanding how SalsaFlow interacts with Pivotal Tracker. Check the overall SalsaFlow [workflow](https://github.com/salsaflow/salsaflow/wiki/SalsaFlow-Workflow) to understand how these details fit into the big picture.
+This section focuses on the details important for understanding how SalsaFlow interacts with Pivotal Tracker. Check the overall SalsaFlow [workflow](https://github.com/salsaflow/salsaflow/wiki/SalsaFlow-Workflow) to understand how these details fit into the big picture.
 
 ### Stories ###
+
+Let's start with a clear overview of the abstract states that every story must go through and how these states are actually implemented in Pivotal Tracker:
+
+```
+Abstract State               Pivotal Tracker Story State
+--------------               ---------------------------
+Approved                     state:unstarted
+Being Implemented            state:started
+Implemented                  state:started label:implemented
+                               (label:implemented added manually by the developer)
+Reviewed                     state:started label:reviewed
+                               (label:implemented removed by the daemon)
+                               (label:reviewed added by the daemon)
+Passed Testing               state:started label:reviewed,qa+
+                               (then move to Tested by the daemon)
+Failed Testing               state:started label:reviewed,qa-
+                               (then move to Being Implemented by the daemon)
+Tested                       state:finished
+Staged                       state:delivered
+                               (state set by running `release stage`)
+Accepted                     state:accepted
+                               (state set by the client)
+Rejected                     state:rejected
+                               (state set by the client)
+                               (developer moves into Being Implemented by restarting)
+```
+
+Now, some useful comments follow to make the situation more clear:
 
 * `story start` lists the stories that are _unstarted_. Once a story is picked up by the developer, it is moved into _started_, which corresponds to **Being Implemented** abstract state.
 * The **Implemented** state is represented by a story label, `implemented`, that is supposed to be inserted manually by the developer once the story is implemented, i.e. finished from the developer's point of view, but not reviewed nor verified.
