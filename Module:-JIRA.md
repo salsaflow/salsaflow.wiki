@@ -1,0 +1,1 @@
+The issue tracker module available as `jira` can be used to integrate SalsaFlow with JIRA. See the SalsaFlow README page for the SalsaFlow release you are using to learn how to enable the module and set it up.
