@@ -43,6 +43,8 @@ Now, some useful comments follow to make the situation more clear:
 * In case the story is moved to _accepted_ by the client, the story is simply, well, **Accepted**.
 * On the other hand, in case the story is moved into _rejected_ (or **Rejected**), the story stays in that state until restarted manually by the developer, which effectively moves it back into **Being Implemented**.
 
+**Note:** The code review and testing can be actually done in parallel, although it's not apparent from the sequence of abstract states. The implementation allows that, though.
+
 #### Code Review Links ####
 
 The story description is being used by the daemon to keep the links to the code review requests associated with the given story. Please do not modify this links section in the description manually. You will definitely recognise the links section when you see it.
