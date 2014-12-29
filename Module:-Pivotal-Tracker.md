@@ -9,27 +9,27 @@ This section focuses on the details important for understanding how SalsaFlow in
 Let's start with a clear overview of the abstract states that every story must go through and how these states are actually implemented in Pivotal Tracker:
 
 ```
-Abstract State               Pivotal Tracker Story State
---------------               ---------------------------
-Approved                     state:unstarted
-Being Implemented            state:started
-Implemented                  state:started label:implemented
-                               (label:implemented added manually by the developer)
-Reviewed                     state:started label:reviewed
-                               (label:implemented removed by the daemon)
-                               (label:reviewed added by the daemon)
-Passed Testing               state:started label:reviewed,qa+
-                               (then move to Tested by the daemon)
-Failed Testing               state:started label:reviewed,qa-
-                               (then move to Being Implemented by the daemon)
-Tested                       state:finished
-Staged                       state:delivered
-                               (state set by running `release stage`)
-Accepted                     state:accepted
-                               (state set by the client)
-Rejected                     state:rejected
-                               (state set by the client)
-                               (developer moves into Being Implemented by restarting)
+Abstract State         Pivotal Tracker Story State
+--------------         ---------------------------
+Approved               state:unstarted
+Being Implemented      state:started
+Implemented            state:started label:implemented
+                         (label:implemented added manually by the developer)
+Reviewed               state:started label:reviewed
+                         (label:implemented removed by the daemon)
+                         (label:reviewed added by the daemon)
+Passed Testing         state:started label:reviewed,qa+
+                         (then move to Tested by the daemon)
+Failed Testing         state:started label:reviewed,qa-
+                         (then move to Being Implemented by the daemon)
+Tested                 state:finished
+Staged                 state:delivered
+                         (state set by running `release stage`)
+Accepted               state:accepted
+                         (state set by the client)
+Rejected               state:rejected
+                         (state set by the client)
+                         (developer moves into Being Implemented by restarting)
 ```
 
 Now, some useful comments follow to make the situation more clear:
