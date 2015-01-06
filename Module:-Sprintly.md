@@ -37,7 +37,7 @@ Rejected          | state:???
 
 Now, some useful comments follow to make the situation more clear:
 
-
+* TBD
 
 **Note:** The code review and testing can be actually done in parallel, although it's not apparent from the sequence of abstract states. The implementation allows that, though.
 
