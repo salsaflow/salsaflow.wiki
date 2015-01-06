@@ -52,3 +52,7 @@ Items are associated with a release by being labeled with `release-x.y.z` where 
 To be able to execute `release stage`, all associated items must be **Tested**. When this command is executed successfully, the Deploys API is visited to announce the deployment to the staging environment.
 
 To be able to execute `release deploy`, all associated stories must be **Accepted**. When this command is executed successfully, the Deploys API is visited to announce the deployment to the production environment.
+
+### TBD ###
+
+* How do we handle blocked stories, particularly considering the release commands?
