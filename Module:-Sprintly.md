@@ -4,7 +4,7 @@ The issue tracker module available as `sprintly` can be used to integrate SalsaF
 
 This section focuses on the details important for understanding how SalsaFlow interacts with Sprintly. Check the overall SalsaFlow [workflow](https://github.com/salsaflow/salsaflow/wiki/SalsaFlow-Workflow) to understand how these details fit into the big picture.
 
-### Stories ###
+### Items ###
 
 Let's start with a clear overview of the abstract states that every story must go through and how these states are actually implemented in Pivotal Tracker:
 
