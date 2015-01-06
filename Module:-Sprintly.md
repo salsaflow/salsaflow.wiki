@@ -14,22 +14,22 @@ Abstract State    | Sprintly Item State
 Approved          | state:backlog
 Being Implemented | state:in-progress
                   |   (state set by running `story start`)
-Implemented       | state:in-progress label:implemented
-                  |   (label:implemented added manually by the developer)
-Reviewed          | state:in-progress label:reviewed
-                  |   (label:implemented removed by the daemon)
-                  |   (label:reviewed added by the daemon)
-Passed Testing    | state:in-progress label:reviewed,qa+
-                  |   (label:qa+ added manually by the QA team)
+Implemented       | state:in-progress tag:implemented
+                  |   (tag:implemented added manually by the developer)
+Reviewed          | state:in-progress tag:reviewed
+                  |   (tag:implemented removed by the daemon)
+                  |   (tag:reviewed added by the daemon)
+Passed Testing    | state:in-progress tag:reviewed,qa+
+                  |   (tag:qa+ added manually by the QA team)
                   |   (then moved to Tested by the daemon)
-Failed Testing    | state:in-progress label:reviewed,qa-
-                  |   (label:qa- added manually by the QA team)
+Failed Testing    | state:in-progress tag:reviewed,qa-
+                  |   (tag:qa- added manually by the QA team)
                   |   (then moved to Being Implemented by the daemon)
 Tested            | state:completed
                   |   (set by the daemon, transition from Passed Testing)
 Staged            | state:completed
                   |   (ping the deploy API?)
-                  |   (add a label or something?)
+                  |   (add a tag or something?)
 Accepted          | state:accepted
                   |   (state set by the client)
 Rejected          | state:???
