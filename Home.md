@@ -12,3 +12,6 @@ Welcome to the SalsaFlow wiki!
 * [Pivotal Tracker](https://github.com/salsaflow/salsaflow/wiki/Module:-Pivotal-Tracker)
 * [Sprintly](https://github.com/salsaflow/salsaflow/wiki/Module:-Sprintly)
 
+## GitFlow ##
+
+* [Migration](https://github.com/salsaflow/salsaflow/wiki/Migration-from-GitFlow)
