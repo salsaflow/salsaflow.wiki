@@ -26,3 +26,15 @@ pull the repo because of the same conflict. They will have to do
 
 Versions are managed automatically by SalsaFlow, but you need to bump the version manually on `develop` after first switching from GitFlow. This is because in SalsaFlow
 `develop` version is always for the **next** release, so that when release branch is forked, nothing needs to be updated there, just the `develop` is bumped.
+
+## Deploying a release
+
+Salsaflow expects tip of the master branch to be tagged as vX.Y.Z when deploying
+a release with `salsaflow release deploy`. So, do
+
+`git checkout master && git pull && git tag`
+
+and find the highest version number.
+For example, let's say the latest version is 1.4.0. Then all you need to do is
+
+`git tag -d 1.4.0 && git tag v1.4.0`
