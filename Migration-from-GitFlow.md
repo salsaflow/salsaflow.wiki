@@ -6,7 +6,17 @@ All important config is kept in the local and global configuration files, no nee
 
 # Stories
 
-..to be continued
+`story start` basically works in the same way as `feature start`. What differs rather significantly is that there is no `feature finish` command. You are expected to post a review request for every commit by using `review post`, then push and/or merge (into trunk) as you need. This makes it possible to do pre-merge reviews as the story develops or anything else that can become handy.
+
+For people that likes `feature finish`, it's basically equivalent to run
+
+```bash
+$ git checkout $STORY_BRANCH
+$ salsaflow review post -parent=$TRUNK_BRANCH
+$ git checkout $TRUNK_BRANCH
+$ git merge --no-ff $STORY_BRANCH
+$ git push
+```
 
 # Releases
 
