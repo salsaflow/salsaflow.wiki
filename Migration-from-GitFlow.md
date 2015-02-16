@@ -13,24 +13,33 @@
 SalsaFlow uses `release` branch, which conflicts with GitFlow `release/*` branches.
 So before trying to start a release, you need to remove all those branches, both local and remote.
 
+Before deleting any branches, make sure you are not on any release branch. That would prevent that branch from being deleted.
+
 To the remote branches, execute
 
 ```
-git branch -a | grep 'remotes/origin/release/' | awk 'BEGIN { FS = "/"; } ; { print $3 "/" $4 }' | xargs git push --delete origin
+git branch -a | grep '^[ *]\+remotes/origin/release/' | awk 'BEGIN { FS = "/"; } ; { print $3 "/" $4 }' | xargs git push --delete origin
 ```
 
 To delete the local branches, execute
 
 ```
-git branch | grep 'release/' | awk 'BEGIN { FS = "/"; } ; { print $1 "/" $2 }' | xargs git branch -d
+git branch | grep '^[ *]\+release/' | awk 'BEGIN { FS = "/"; } ; { print $1 "/" $2 }' | xargs git branch -d
 ```
 
-`git remote update --prune`
+Other people on the team then need to execute
 
-Afterwards you can start a release but then other team members won't even be able to
-pull the repo because of the same conflict. They will have to do
+```
+git branch | grep '^[ *]\+release/' | awk 'BEGIN { FS = "/"; } ; { print $1 "/" $2 }' | xargs git branch -d
+```
 
-`git branch -d --remotes origin/release/<VERSION>`
+to delete the local branches, then
+
+```
+git remote update --prune
+```
+
+to delete the records for the deleted remote branches.
 
 ## Version numbers
 
