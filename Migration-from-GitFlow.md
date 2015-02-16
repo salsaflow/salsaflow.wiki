@@ -1,6 +1,8 @@
-# Init
+# Project Initialisation
 
-..to be continued
+To be able to start using SF on a project, you need to run `repo bootstrap` and commit the result into the repository, but only after filling in the generated `.salsaflow/config.yml` template, of course.
+
+All important config is kept in the local and global configuration files, no need for `git config` stuff any more.
 
 # Stories
 
