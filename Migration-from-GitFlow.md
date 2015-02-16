@@ -4,6 +4,10 @@ To be able to start using SF on a project, you need to run `repo bootstrap` and 
 
 All important config is kept in the local and global configuration files, no need for `git config` stuff any more.
 
+Also, make sure you are switching when there is no pending release since the branching model is different in an incompatible way. Also, try to switch when there are no stories in progress and all review requests are closed. Sounds a bit too optimistic, but unless this is the case, there will be some metadata missing. Consult your company workflow monkey to resolve particular nasty situations.
+
+Also, it might be necessary to enable certain server-side webhooks for your project, so contact the workflow monkey in any case...
+
 # Stories
 
 `story start` basically works in the same way as `feature start`. What differs rather significantly is that there is no `feature finish` command. You are expected to post a review request for every commit by using `review post`, then push and/or merge (into trunk) as you need. This makes it possible to do pre-merge reviews as the story develops or anything else that can become handy.
