@@ -10,10 +10,20 @@
 
 ## Git conflicts
 
-SalsaFlow uses `release` branch which conflicts with GitFlow `release/*` branches.
-So before trying to start a release, you need to remove all those branches, both locally and globally.
+SalsaFlow uses `release` branch, which conflicts with GitFlow `release/*` branches.
+So before trying to start a release, you need to remove all those branches, both local and remote.
 
-`git branch -d release/<VERSION>`
+To the remote branches, execute
+
+```
+git branch -a | grep 'remotes/origin/release/' | awk 'BEGIN { FS = "/"; } ; { print $3 "/" $4 }' | xargs git push --delete origin
+```
+
+To delete the local branches, execute
+
+```
+git branch | grep 'release/' | awk 'BEGIN { FS = "/"; } ; { print $1 "/" $2 }' | xargs git branch -d
+```
 
 `git remote update --prune`
 
