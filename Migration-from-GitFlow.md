@@ -22,6 +22,8 @@ $ git merge --no-ff $STORY_BRANCH
 $ git push
 ```
 
+So feel free to create a script or alias in case you find it important.
+
 # Releases
 
 Again, the git branching model is pretty different, so make sure you understand the new branching model well.
