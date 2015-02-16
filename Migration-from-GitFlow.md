@@ -27,19 +27,13 @@ To delete the local branches, execute
 git branch | grep '^[ *]\+release/' | awk 'BEGIN { FS = "/"; } ; { print $1 "/" $2 }' | xargs git branch -d
 ```
 
-Other people on the team then need to execute
-
-```
-git branch | grep '^[ *]\+release/' | awk 'BEGIN { FS = "/"; } ; { print $1 "/" $2 }' | xargs git branch -d
-```
-
-to delete the local branches, then
+Other people on the team then need to execute the same command to delete the local branches, then they need to call
 
 ```
 git remote update --prune
 ```
 
-to delete the records for the deleted remote branches.
+to delete the records for the remote branches that no longer exist.
 
 ## Version numbers
 
