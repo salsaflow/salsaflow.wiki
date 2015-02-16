@@ -24,6 +24,10 @@ $ git push
 
 # Releases
 
+Again, the git branching model is pretty different, so make sure you understand the new branching model well.
+
+For the rest, the commands are basically the same - `release start`, `release stage` instead of `release finish`, then `release deploy` is used to reset the production branch to the selected tag. Check the workflow page on this wiki to understand the workflow better.
+
 ## Git conflicts
 
 SalsaFlow uses `release` branch, which conflicts with GitFlow `release/*` branches.
