@@ -14,12 +14,17 @@ This module creates special issues (labeled `review` by default) which contain l
 
 Unlike the Review Board module, this module is not entirely commit-based. It doesn't create a review issue for every commit, but rather for every story or for every unassigned commit (the commit not assigned to any story).
 
-So, when `review post` is run, the selected commits are grouped by the `Story-Id` tag. Then
+So, when `review post` is run, the selected commits are grouped by the `Story-Id` tag. The process can be described in the following way:
 
 ```
 for every Story-Id group:
     if review issue for the given Story-Id exists:
         add the commits to the issue
     otherwise:
-        create a new issue linking the relevant commits
+        create a new story review issue linking the relevant commits
+for every unassigned commit:
+    if -fixes flag is specified:
+        add the commit to the specified issue (specified by issue number)
+    otherwise:
+        create a new commit review issue linking the relevant commit
 ```
