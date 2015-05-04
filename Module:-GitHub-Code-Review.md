@@ -8,7 +8,7 @@ in the local configuration file.
 
 The review process is not the typical GitHub one since this module implements the review process by using special review issues instead of pull requests. The module works in this way so that we don't need to group the commits for the given story on a single git branch and do pre-merge review.
 
-## Review Issues ##
+## GitHub Review Issues ##
 
 This module creates special issues (labeled `review` by default) which contain links to the commits to be reviewed. There is a checklist in the issue body that can be used to label the commits as reviewed. The reviewer is supposed to close the review issue to mark the commits as reviewed.
 
