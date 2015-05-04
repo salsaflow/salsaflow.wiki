@@ -20,11 +20,14 @@ So, when `review post` is run, the selected commits are grouped by the `Story-Id
 for every Story-Id group:
     if review issue for the given Story-Id exists:
         add the commits to the issue
+        add a comment to the issue to trigger notifications
     otherwise:
         create a new story review issue linking the relevant commits
+
 for every unassigned commit:
     if -fixes flag is specified:
         add the commit to the specified issue (specified by issue number)
+        add a comment to the issue to trigger notifications
     otherwise:
         create a new commit review issue linking the relevant commit
 ```
