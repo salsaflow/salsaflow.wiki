@@ -64,12 +64,4 @@ Versions are managed automatically by SalsaFlow, but you need to bump the versio
 
 ## Deploying a release
 
-Salsaflow expects tip of the master branch to be tagged as vX.Y.Z when deploying
-a release with `salsaflow release deploy`. So, do
-
-`git checkout master && git pull && git tag`
-
-and find the highest version number.
-For example, let's say the latest version is 1.4.0. Then all you need to do is
-
-`git tag -d 1.4.0 && git tag v1.4.0`
+Salsaflow expects a staging branch to exist in the repository. That branch is usually called `stage` or `client`. When deploying a release, this branch is tagged, the production branch is reset to point to that tag and everything is pushed.
