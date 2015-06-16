@@ -110,28 +110,31 @@ after calling `review stage`.
 
 ## Deploying or Releasing the Release ##
 
-Even though `release stage` effectively closes the release branch, it does not close the release. `release deploy` can be used to close the stories in the issue tracker and reset the production branch to point to git tag of your choice. The production branch is then pushed to the remote repository to potentially trigger deployment to the production.
+`release deploy` does a pretty simple thing. It makes sure that the release is accepted by the client,
+then resets the production branch to point to the staging branch, bumps the version string, tags the production branch with the right release tag and pushes everything.
 
 So,
 
 ```
 --- v: 1.2.0-dev --- + --- v: 1.3.0-dev --- { trunk }
                   \
-                   + --- (...) --- v: 1.2.0-stage --- { stage }
-                                                   \
-                                                    + --- v: 1.2.0 --- { tag: v1.2.0, master }
+                   + --- v: 1.2.0-qa --- +
+                                          \
+                                           + --- v: 1.2.0-stage --- { stage }
 ```
 
 becomes
 
 ```
--- v: 1.2.0 -- + -- v: 1.3.0 -------------------------------- + -- v: 1.4.0 -- { trunk }
-                \                                              \
-                 + -- v: 1.2.0 -- { tag: v1.2.0, master }       + -- v: 1.3.0 -- { tag: v1.3.0, stage }
+--- v: 1.2.0-dev --- + --- v: 1.3.0-dev --- { trunk }
+                  \
+                   + --- v: 1.2.0-qa --- +
+                                          \
+                                           + --- v: 1.2.0-stage --- { stage }
+                                                                 \
+                                                                  + --- v: 1.2.0 --- { tag: v1.2.0, master}
 ```
 
 after calling `release deploy`.
-
-It is not possible deploy a tag that has not been accepted by the client yet, unless you force that explicitly using a command line flag.
 
 ## Hotfixes ##
