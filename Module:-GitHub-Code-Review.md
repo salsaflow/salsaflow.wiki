@@ -31,3 +31,15 @@ for every unassigned commit:
     otherwise:
         create a new commit review issue linking the relevant commit
 ```
+
+### Review Milestones ###
+
+SalsaFlow creates a special review milestone for every release during `release start` and closes the milestone during `release stage`. All review issues being created are then assigned into these milestones.
+
+To find the right milestone for the given set of commits, the algorithm is as follows:
+
+1. Get the most recent commit in the group.
+2. Read the version string as stored at the chosen commit.
+3. Use that version string to get the right milestone.
+
+This algorithm is the best we can do, but it's not optimal. When creating review issues for a release that is already started (that should not be happening too often, though), the trunk version string will be used, even though you probably want to use the release branch version. This depends largely on when you started you story branch and other conditions, but in general it is good to check that the review issue being created is really assigned to the right milestone.
