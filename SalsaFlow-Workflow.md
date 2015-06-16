@@ -64,20 +64,20 @@ Every release is associated with certain version string. This version string is 
 
 ## Starting a Release ##
 
-`release start` can be used to start a new release. This means that a new release branch is cut off the trunk branch and the version string on the trunk branch is set to the version string of the future release.
+`release start` can be used to start a new release. This means that a new release branch is cut off the trunk branch and the version string on the trunk branch is set to the version string of the future release. SalsaFlow also uses various version suffixes to distinguish the branches/environments.
 
 So,
 
 ```
---- version 1.2.0 --- { trunk }
+--- version 1.2.0-dev --- { trunk }
 ```
 
 becomes
 
 ```
---- version 1.2.0 --- + --- version 1.3.0 --- { trunk }
+--- version 1.2.0-dev --- + --- version 1.3.0-dev --- { trunk }
                        \
-                        + --- version 1.2.0 ---- { release }
+                        + --- version 1.2.0-qa ---- { release }
 ```
 
 after calling `salsaflow release start`.
@@ -86,22 +86,24 @@ after calling `salsaflow release start`.
 
 ## Staging a Release ##
 
-Staging a release means that the stories associated with the given release are tested and the release can be staged for (client) acceptance. During staging process, the release branch is tagged with the relevant version string and deleted, the staging branch is reset to point to the newly created tag and the tag and the staging branch are pushed to the remote repository to potentially trigger deployment to the staging environment.
+Staging a release means that the stories associated with the given release are tested and the release can be staged for (client) acceptance. During staging process, the staging branch is reset to point to the release branch, the release branch is deleted, a new version string is bumped into the staging branch and the staging branch is pushed to the remote repository to potentially trigger deployment to the staging environment.
 
 So,
 
 ```
---- v: 1.2.0 --- + --- v: 1.3.0 --- { trunk }
+--- v: 1.2.0-dev --- + --- v: 1.3.0-dev --- { trunk }
                   \
-                   + --- v: 1.2.0 ---- { release }
+                   + --- v: 1.2.0-qa --- { release }
 ```
 
 becomes
 
 ```
---- v: 1.2.0 --- + --- v: 1.3.0 --- { trunk }
+--- v: 1.2.0-dev --- + --- v: 1.3.0-dev --- { trunk }
                   \
-                   + --- v: 1.2.0 --- { tag: v1.2.0, stage }
+                   + --- v: 1.2.0-qa --- +
+                                          \
+                                           + --- v: 1.2.0-stage --- { stage }
 ```
 
 after calling `review stage`.
@@ -113,9 +115,11 @@ Even though `release stage` effectively closes the release branch, it does not c
 So,
 
 ```
---- v: 1.2.0 --- + --- v: 1.3.0 --- { trunk }
+--- v: 1.2.0-dev --- + --- v: 1.3.0-dev --- { trunk }
                   \
-                   + --- v: 1.2.0 --- { tag: v1.2.0, stage }
+                   + --- (...) --- v: 1.2.0-stage --- { stage }
+                                                   \
+                                                    + --- v: 1.2.0 --- { tag: v1.2.0, master }
 ```
 
 becomes
