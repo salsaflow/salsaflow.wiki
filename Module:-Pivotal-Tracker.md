@@ -1,4 +1,4 @@
-The issue tracker module available as `pivotal_tracker` can be used to integrate SalsaFlow with Pivotal Tracker. See the SalsaFlow README page for the SalsaFlow version you are using to learn how to enable it and set it up.
+The issue tracker module available as `salsaflow.modules.issuetracking.pivotaltracker` can be used to integrate SalsaFlow with Pivotal Tracker.
 
 ## Workflow ##
 
@@ -14,26 +14,22 @@ Abstract State    | Pivotal Tracker Story State
 Approved          | state:unstarted
 Being Implemented | state:started
                   |   (state set by running `story start`)
-Implemented       | state:started label:implemented
-                  |   (label:implemented added manually by the developer)
-Reviewed          | state:started label:reviewed
-                  |   (label:implemented removed by the daemon)
-                  |   (label:reviewed added by the daemon)
-Passed Testing    | state:started label:reviewed,qa+
+Implemented       | state:finished
+                  |   (state set optionally when running `review post`)
+Reviewed          | state:finished label:reviewed
+                  |   (label:reviewed added by a daemon usually)
+Passed Testing    | state:finished label:reviewed,qa+
                   |   (label:qa+ added manually by the QA team)
-                  |   (then moved to Tested by the daemon)
-Failed Testing    | state:started label:reviewed,qa-
+Failed Testing    | state:finished label:reviewed,qa-
                   |   (label:qa- added manually by the QA team)
                   |   (then moved to Being Implemented by the daemon)
-Tested            | state:finished
-                  |   (set by the daemon, transition from Passed Testing)
 Staged            | state:delivered
                   |   (state set by running `release stage`)
 Accepted          | state:accepted
                   |   (state set by the client)
 Rejected          | state:rejected
                   |   (state set by the client)
-                  |   (developer moves into Being Implemented by restarting)
+                  |   (workflow labels removed by the daemon)
 ```
 
 Now, some useful comments follow to make the situation more clear:
