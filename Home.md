@@ -5,15 +5,21 @@ Welcome to the SalsaFlow wiki!
 * [SalsaFlow Principles](https://github.com/salsaflow/salsaflow/wiki/SalsaFlow-Principles)
 * [SalsaFlow Workflow](https://github.com/salsaflow/salsaflow/wiki/SalsaFlow-Workflow)
 
-## Issue Tracker Modules ##
+## Supported Modules
 
-* [JIRA](https://github.com/salsaflow/salsaflow/wiki/Module:-JIRA)
+This section lists the modules that are officially supported by SalsaFlow.
+
+### Issue Tracking ###
+
 * [Pivotal Tracker](https://github.com/salsaflow/salsaflow/wiki/Module:-Pivotal-Tracker)
-* [Sprintly](https://github.com/salsaflow/salsaflow/wiki/Module:-Sprintly)
 
-## Code Review Modules ##
+### Code Review ###
 
 * [GitHub](https://github.com/salsaflow/salsaflow/wiki/Module:-GitHub-Code-Review)
+
+### Release Notes ###
+
+[GitHub](https://github.com/salsaflow/salsaflow/wiki/Module:-GitHub-Release-Notes)
 
 ## GitFlow ##
 
