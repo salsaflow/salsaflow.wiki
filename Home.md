@@ -19,7 +19,7 @@ This section lists the modules that are officially supported by SalsaFlow.
 
 ### Release Notes ###
 
-[GitHub](https://github.com/salsaflow/salsaflow/wiki/Module:-GitHub-Release-Notes)
+* [GitHub](https://github.com/salsaflow/salsaflow/wiki/Module:-GitHub-Release-Notes)
 
 ## GitFlow ##
 
