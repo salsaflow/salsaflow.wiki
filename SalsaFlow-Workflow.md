@@ -16,7 +16,7 @@ So, let's say that someone created a story in the issue tracker. Once such a sto
 
 ## Posting a Code Review Request ##
 
-Code review is a compulsory step in the development process right now. You cannot disable it. So, once your story is finished, you are expected to post a review request for your changes with `salsaflow review post`.
+Code review is a compulsory step in the development process right now. You cannot disable it. So, once your story is finished, you are expected to post a review request for your changes with `salsaflow review post`. On the other hand, nobody is really forcing you to use that command at all, right?
 
 Well, it's not all that simple, but it's pretty reasonable.
 
@@ -26,10 +26,9 @@ SalsaFlow is a bit opinionated about how to do code review. It's commit based, w
 2. `salsaflow review post REFERENCE` will create a review request for `REFERENCE`.
 3. `salsaflow review post` will create a review request for `HEAD`, i.e. the tip of the current branch.
 
-See the command help for `review post` for all the flags available. The following flags will be, however, needed in any case:
+See the command help for `review post` for all the flags available.
 
-* `-update` can be used to update an existing review request before the code is pushed to the remote repository or merged to trunk. Use this flag only when you are able to amend the commit associated with the review request that is being updated. Post this amended commit when using `-update`, never post a new commit that you created to fix some issues after pushing to the remote repository. For this you should use the flag mentioned next.
-* `-fixes` is to be used to fix issues when the code has already been pushed upstream and it is not possible to amend changes in place. This creates a new review request that is linked to the one specified using this flag. This flag will be most probably used to fix code review issues when doing post-commit (post-merge) code review.
+Also, the code review process actually largely depends on the module being used, so even though the idea behind SF is to do post-merge commit based review, the code review module can actually do anything. So consult the documentation of the module you are using in any case to understand what is actually happening.
 
 ### Commit Message Tags ###
 
@@ -42,17 +41,13 @@ Now, to explain why this is being mentioned here. `review post` is checking for 
 
 ### To Merge or Not to Merge ###
 
-`review post` can but does not have to do any git manipulation except the fact that it rewrites the commit messages from time to time. This means that the changes staged in the code review tool does not have to be merged and/or pushed. This makes it possible to do either pre-commit (or rather pre-merge) or post-commit (or post-merge) review, i.e. the changes are reviewed before merging into trunk.
+Right now SalsaFlow requires the story branches to be pushed and also pushes the amended branches after the tags are inserted into commit messages during `review post`. You can decide, however, whether the story branch is to be merged into trunk. This allows for either pre- or post-merge code review process.
 
 You are always asked by SalsaFlow what to do next once the code review request is created. Don't be afraid and simply answer all the questions it asks.
 
 ## Finishing a Story ##
 
-The command line tool does not really dictate what it means to finish a story. There is no command for it. This step happens more in the code review tool and the issue tracker, and that is where it should be implemented, for example by using webhooks.
-
-An exemplar scenario can be that when all story commits for the given story are reviewed, the story is passed on to the QA department, which then tests the implementation and either returns the story or passes it on for deployment/client acceptance.
-
-But in any case, the command line tool is not handling this step.
+The command line tool does not really dictate what it means to finish a story. There is no command for that. You can, however, mark the story as implemented, which is usually just a signal for the reviewer that they can close the review request once reviewed, i.e. you are not going to be adding any more commits to the story. You will be prompted during `review post` whether to mark the story as implemented or not.
 
 # Releases #
 
