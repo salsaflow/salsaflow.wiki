@@ -1,0 +1,3 @@
+To generate release notes from the stories associated with the release being deployed and post there release notes into GitHub, activate `salsaflow.modules.releasenotes.github` as the release notes module.
+
+This module, when activated, will gather all stories included in the release being deployed, it will generate a nicely formatted Markdown content and post it over the GitHub API to the right GitHub release so that everybody can see what stories were implemented/bugs fixed as a part of that particular release.
