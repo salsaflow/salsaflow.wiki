@@ -42,3 +42,5 @@ Rejected          | label:rejected
 It could make sense to use the same GitHub issue to both specify the story and handle the code review process. On the other hand, having the issues separated (into story issues and review issues) makes it possible to later implement some tweaks to the process, e.g. post-release code review. Some projects don't manage to close all review requests before the release needs to be closed. Having standalone review issues makes it possible to close the story issue while leaving the review issue open for later. This should not be used often, but occasionally these is need for this.
 
 ### Releases ###
+
+Every story issue should be assigned to a milestone. That is how issues are grouped into releases.
