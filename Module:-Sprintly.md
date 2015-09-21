@@ -1,3 +1,5 @@
+**This module is obsolete, deleted, no longer in use.**
+
 The issue tracker module available as `sprintly` can be used to integrate SalsaFlow with [Sprintly](https://sprint.ly). See the SalsaFlow README page for the SalsaFlow version you are using to learn how to enable it and set it up.
 
 ## Workflow ##
