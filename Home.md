@@ -11,6 +11,7 @@ This section lists the modules that are officially supported by SalsaFlow.
 
 ### Issue Tracking ###
 
+* [GitHub](https://github.com/salsaflow/salsaflow/wiki/Module:-GitHub)
 * [Pivotal Tracker](https://github.com/salsaflow/salsaflow/wiki/Module:-Pivotal-Tracker)
 
 ### Code Review ###
