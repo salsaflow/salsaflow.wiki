@@ -12,9 +12,9 @@ This section specifies how to represent the abstract story states SalsaFlow uses
 Abstract State    | GitHub Issue State
 ------------------+---------------------------
 Approved          | label:approved
-Being Implemented | label:started
+Being Implemented | label:"being implemented"
                   |   (label:approved removed when running `story start`)
-                  |   (label:started added when running `story start`)
+                  |   (label:"being implemented" added when running `story start`)
 Implemented       | label:implemented
                   |   (label:started removed when running `review post`)
                   |   (label:implemented added when running `review post`)
