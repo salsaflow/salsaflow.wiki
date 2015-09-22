@@ -103,6 +103,10 @@ becomes
 
 after calling `review stage`.
 
+## Finding an Issue in a Release ##
+
+In case there is an issue that needs to be fixed on either the release or the staging branch, remember to always fix the issue on trunk first. Then you need to cherry-pick the fix onto other affected branches, which will be either the release branch or the staging branch.
+
 ## Deploying or Releasing the Release ##
 
 `release deploy` does a pretty simple thing. It makes sure that the release is accepted by the client,
