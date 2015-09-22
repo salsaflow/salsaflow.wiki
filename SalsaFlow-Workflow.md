@@ -39,6 +39,8 @@ Now, for a commit to be compatible with SalsaFlow, it must fulfil some requireme
 
 Now, to explain why this is being mentioned here. `review post` is checking for `Story-Id` tag and if it is not present in the commit message, it fetches stories from the issue tracker and asks the user to choose what story to assign the commit to. SalsaFlow then amends the commit message to include the right `Story-Id` tag. Only after all relevant commits are accompanied with a valid story ID are the review requests created.
 
+Please note that `review post REFERENCE` will never attempt to insert the `Story-Id` tag since that is not always possible when specifying any Git reference. SalsaFlow needs to know that it is amending a branch tip (`review post` mode) or a continuous range of commits ending at a branch tip (`review post -parent` mode).
+
 ### To Merge or Not to Merge ###
 
 Right now SalsaFlow requires the story branches to be pushed and also pushes the amended branches after the tags are inserted into commit messages during `review post`. You can decide, however, whether the story branch is to be merged into trunk. This allows for either pre- or post-merge code review process.
