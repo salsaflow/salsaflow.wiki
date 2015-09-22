@@ -1,6 +1,6 @@
 Welcome to the SalsaFlow wiki!
 
-## Articles ##
+## Introduction ##
 
 * [SalsaFlow Principles](https://github.com/salsaflow/salsaflow/wiki/SalsaFlow-Principles)
 * [SalsaFlow Workflow](https://github.com/salsaflow/salsaflow/wiki/SalsaFlow-Workflow)
@@ -25,3 +25,7 @@ This section lists the modules that are officially supported by SalsaFlow.
 ## GitFlow ##
 
 * [Migration](https://github.com/salsaflow/salsaflow/wiki/Migration-from-GitFlow)
+
+## Examples ##
+
+* [Workflow being used at Salsita](https://github.com/salsaflow/salsaflow/wiki/Example:-Salsita-Workflow)
