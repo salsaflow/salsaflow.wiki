@@ -4,7 +4,7 @@ Not many options here. Simply call `salsaflow story start` to start working on a
 
 ## Post a Code Review Request ##
 
-The idea is simple. The developer keeps implementing the story an a story branch and once the story is basically implemented, the developer post a review request using `salsaflow review post -parent=develop` and merges the branch into `develop`. In case there are some issues found during code review, the developer can either create and push a branch to use for fixing the issue or just fix the issue on `develop` in a single commit and then use `salsaflow review post` to post the last commit on the branch for code review.
+The idea is simple. The developer keeps implementing the story on a story branch and once the story is basically implemented, the developer post a review request using `salsaflow review post -parent=develop` and merges the branch into `develop`. In case there are some issues found during code review, the developer can either create and push a branch to use for fixing the issue or just fix the issue on `develop` in a single commit and then use `salsaflow review post` to post the last commit on the branch for code review.
 
 ## Handling Releases ##
 
