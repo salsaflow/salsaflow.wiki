@@ -1,3 +1,5 @@
+This document briefly describes the workflow being used at [Salsita](https://salsitasoft.com).
+
 ## Starting a Story ##
 
 Not many options here. Simply call `salsaflow story start` to start working on a story. The developer is strongly advised to use a story branch.
