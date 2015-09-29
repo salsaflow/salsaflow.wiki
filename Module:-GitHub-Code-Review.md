@@ -61,4 +61,17 @@ This algorithm is the best we can do, but it's not optimal. When creating review
 
 ## SalsaFlow Daemon ##
 
-It is possible to use a [daemon](https://github.com/salsaflow/salsaflow-daemon) that is able to react to the review issues being closed by marking the relevant stories as reviewed.
+It is possible to use a [daemon](https://github.com/salsaflow/salsaflow-daemon) that is able to react to various GitHub events associated with review issues, particularly
+
+* it marks relevant stories as reviewed when a review issue is closed, and
+* it processes `!mustfix` keywords in commit comments.
+
+### Review Blockers ###
+
+When the daemon detects a commit comment containing a line looking like
+
+```
+!mustfix This is totally broken
+```
+
+it will open a review blocker for the review issue that the commit is associated with. The `!mustfix` keyword must be on a standalone line, at the beginning of the line. The rest of the line following the keyword is used as the review blocker description and it is inserted into the review blocker list in the review issue description.
