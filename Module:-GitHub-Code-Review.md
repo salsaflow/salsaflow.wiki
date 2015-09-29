@@ -28,7 +28,7 @@ for every unassigned commit:
 
 The review issue description contains a checklist containing all commits associated with the given issue, be it a story or a commit review issue. There are two possible review workflow depending on whether the background daemon as mentioned below is being used.
 
-#### Daemon Not Used ####
+#### Daemon Not Being Used ####
 
 The review process is following:
 
