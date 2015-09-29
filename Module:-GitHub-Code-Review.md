@@ -37,6 +37,8 @@ The review process is following:
 3. Once all found issues are fixed, mark the commit as checked in the commit checklist.
 4. Once all commits in the checklist are checked, close the review issue.
 
+In this workflow it is a bit more difficult to keep track of what needs to be fixed since the information is scattered across multiple emails sent by GitHub to the commit author. This is improved in the other workflow, which is following.
+
 #### Daemon Being Used ####
 
 The review process is following:
