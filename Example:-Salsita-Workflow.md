@@ -10,6 +10,8 @@ The idea is simple. The developer keeps implementing the story on a story branch
 
 Other workflows are possible (e.g. pre-merge code review), just make sure you understand how `review post` works and make sure your colleagues also understand what you are doing.
 
+Check the relevant code review module documentation to understand what the exact workflow for the given module is. The [GitHub](https://github.com/salsaflow/salsaflow/wiki/Module:-GitHub-Code-Review) module might be an example since that one is pretty popular.
+
 ## Handling Releases ##
 
 There is again not much to say here. The release process is rather clear and straightforward. The important point is that every issue fixed on `develop` when a release is in progress needs to be cherry-picked onto `release` or `stage`.
