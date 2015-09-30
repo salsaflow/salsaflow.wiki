@@ -45,4 +45,4 @@ It could make sense to use the same GitHub issue to both specify the story and h
 
 ### Releases ###
 
-Every story issue should be assigned to a milestone. That is how issues are grouped into releases.
+Every story issue should be assigned to a milestone. That is how issues are grouped into releases. No magic here. Relevant stories are assigned to a milestone during `release start` and the milestone is closed during `release deploy`.
