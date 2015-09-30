@@ -8,6 +8,8 @@ This section specifies how to represent the abstract story states SalsaFlow uses
 
 ### Stories ###
 
+All GitHub issues that this module works with must be labeled with a special story label that distinguishes them from other issues created for that repository, e.g. review issues. By default this label is simply `story`.
+
 ```
 Abstract State    | GitHub Issue State
 ------------------+---------------------------
