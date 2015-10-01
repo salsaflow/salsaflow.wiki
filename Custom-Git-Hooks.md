@@ -5,11 +5,13 @@ SalsaFlow installs git hooks when running `salsaflow repo init` or when the init
 
 # Call the custom hook.
 # You can as well insert the hook here in case it is written in Bash.
-custom_pre_push_hook
+# Pass the command line arguments to the subprocess.
+custom_pre_push_hook "$@"
 
 # Since the SF hook is called for example salsaflow-pre-push,
 # we can generate the executable name.
-eval "salsaflow-$(basename "$0")"
+# Pass the command line arguments to the subprocess.
+eval "salsaflow-$(basename "$0") $@"
 ```
 
 Now you can simply use this script as `.git/hooks/pre-push` and you are good to go.
