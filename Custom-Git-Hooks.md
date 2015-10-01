@@ -14,4 +14,4 @@ custom_pre_push_hook "$@"
 eval "salsaflow-$(basename "$0") $@"
 ```
 
-Now you can simply use this script as `.git/hooks/pre-push` and you are good to go.
+Now you can simply use this script as `.git/hooks/pre-push` and you are good to go. The same script can be used for other hook types, just change the custom executable name.
