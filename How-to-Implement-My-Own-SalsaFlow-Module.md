@@ -10,7 +10,7 @@ There are 3 module types as of now:
 
 ## Implementing a New Module ##
 
-Each of these module types is represented by a Go interface. So, adding a new module of the chosen type is as simple as implement the given interface (that can be found in `modules/common` package) and registering the module with SalsaFlow by adding it to the module list in `modules/loader_modules.go`.
+Each module type is represented by a Go interface. So, adding a new module of the chosen type is as simple as implement the given interface (that can be found in `modules/common` package) and registering the module with SalsaFlow by adding it to the module list in `modules/loader_modules.go`.
 
 ## Registering a New Module ##
 
