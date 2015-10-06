@@ -49,6 +49,10 @@ The review process is following:
 4. Once a review blocker is fixed, it is checked in the blocker list by the commit author. The reviewer will review the commit fixing the blocker and in case there are still issues, they can open additional review blockers.
 4. Once all commits are reviewed and all review blockers fixed, close the review issue.
 
+#### Review Process Caveats ###
+
+Be careful when checking a checklist item on GitHub. When you do that, the issue description is saved on the server as you see it. That means that any modifications done between you loading the page and checking the item are lost. This is a bug that is probably not going to be fixes any time soon. So please, **always reload the review issue page before checking a checklist item!**
+
 ### Review Milestones ###
 
 SalsaFlow creates a special review milestone for every release during `release start` and closes the milestone during `release stage`. All review issues being created are then assigned into these milestones.
