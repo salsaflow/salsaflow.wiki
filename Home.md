@@ -1,10 +1,11 @@
 Welcome to the SalsaFlow wiki!
 
-## HowTos ##
+## Articles ##
 
 * [SalsaFlow Principles](https://github.com/salsaflow/salsaflow/wiki/SalsaFlow-Principles)
 * [SalsaFlow Workflow](https://github.com/salsaflow/salsaflow/wiki/SalsaFlow-Workflow)
-* [Using custom Git hooks](https://github.com/salsaflow/salsaflow/wiki/Custom-Git-Hooks)
+* [SalsaFlow Configuration in More Details](https://github.com/salsaflow/salsaflow/wiki/SalsaFlow-Configuration-in-More-Details)
+* [Using Custom Git Hooks](https://github.com/salsaflow/salsaflow/wiki/Custom-Git-Hooks)
 * [How to Implement My Own SalsaFlow Module](https://github.com/salsaflow/salsaflow/wiki/How-to-Implement-My-Own-SalsaFlow-Module)
 
 ## Supported Modules
