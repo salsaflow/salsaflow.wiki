@@ -6,6 +6,8 @@ When any package needs to load configuration, it should call `Load()` method fro
 
 The spec has two methods among others, `GlobalConfig()` and `LocalConfig()`, which both return a `ConfigContainer`. These containers represent the logic specific to either the global or local configuration file. When one of these functions returns `nil`, it means the the spec is not interested in the configuration file of the given type and the loading procedure is skipped for that particular configuration file.
 
+You can check e.g. the [GitHub Issues](https://github.com/salsaflow/salsaflow/blob/develop/modules/issue_tracking/github/config.go) module config and see how things are done there when reading this document.
+
 ### How to Find ###
 
 Every spec specifies a configuration key, which is usually equal to the module ID in case the spec is associated with a module. This key is used to look up the associated configuration section in the right configuration file. In case the section is found, the content is used when unmarshalling the section.
