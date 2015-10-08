@@ -32,3 +32,6 @@ When handling modules, the loader also sets the active module ID for the given m
 
 ## Configuration Generation ##
 
+The same configuration specs are actually used for both bootstrapping when calling `repo bootstrap` and configuration loading when other commands are being executed. The only difference is that it is only possible to generate local configuration during `repo bootstrap`, in other words, when the local configuration is not valid or incomplete, the user will be prompted during `repo bootstrap`, but an error will be returned when some other command is executed. The loading works like that so that SF is not modifying the local configuration file automatically but rather requires the user to go to fix it manually so that it is not that easy to forget to commit the new configuration file.
+
+The same limitation **does not** apply to the global configuration file, so the user will be prompted for let's say the GitHub token in case it is needed during `review post` and it is not set yet.
