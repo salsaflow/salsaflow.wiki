@@ -28,4 +28,7 @@ The loader by default just takes the config container and marshals it and stores
 
 ### Modules ###
 
-When handling modules, the loader also sets the active module ID for the given module kind.
+When handling modules, the loader also sets the active module ID for the given module kind when storing the configuration section in the configuration file.
+
+## Configuration Generation ##
+
