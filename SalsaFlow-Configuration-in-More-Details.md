@@ -4,7 +4,7 @@ This article adds more insight into how SalsaFlow handles configuration. Configu
 
 When any package needs to load configuration, it should call `Load()` method from `config/loader`. The only argument to the function is a specification that basically tells the loader how to find, unmarshal and validate the configuration, and in case the configuration is somehow broken, how to prompt the user to insert the information required.
 
-The spec has two methods, `GlobalConfig()` and `LocalConfig()`, which both return a `ConfigContainer`. These containers represent the logic specific to either the global or local configuration file. When one of these functions returns `nil`, it means the the spec is not interested in the configuration file of the given type and the loading procedure is skipped.
+The spec has two methods among others, `GlobalConfig()` and `LocalConfig()`, which both return a `ConfigContainer`. These containers represent the logic specific to either the global or local configuration file. When one of these functions returns `nil`, it means the the spec is not interested in the configuration file of the given type and the loading procedure is skipped.
 
 ### How to Find ###
 
