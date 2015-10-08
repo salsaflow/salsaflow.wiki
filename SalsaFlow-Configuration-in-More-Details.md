@@ -1,14 +1,5 @@
-SalsaFlow is using two configuration files to assemble the complete configuration:
+This article adds more insight into how SalsaFlow handles configuration. Configuration from the user's perspective is explained in the [README](https://github.com/salsaflow/salsaflow/blob/develop/README.md), so make sure you read it first. This article goes into more implementation details.
 
-1. The global configuration file, and
-2. the local configuration file.
+## Configuration Specifications ##
 
-## Global Configuration ##
-
-The global configuration file usually resides in `$HOME/.salsaflow.json` unless the path is not specified explicitly by using `-config` command line flag when running SalsaFlow. The file contains the user-wide configuration, i.e. the configuration not specific to any particular project. What we are talking about here are mostly authentication data, like API tokens and such.
-
-## Local Configuration ##
-
-The local configuration file resides in `$REPOSITORY_ROOT/.salsaflow/config.json`. This file contains the configuration that is specific for that particular repository (and project), e.g. the names of the core git branches, but also what modules are being used for that particular repository and their associated configuration.
-
-## Bootstrapping a Repository for SalsaFlow ##
+When any package needs to load configuration, it should call `Load()` method from `config/loader`. The only argument to the function is a specification that basically tells the loader how to find, unmarshal and validate the configuration, and in case the configuration is somehow broken, how to prompt the user to insert the information required.
