@@ -4,7 +4,7 @@ This article adds more insight into how SalsaFlow handles configuration. Configu
 
 When any package needs to load configuration, it should call `Load()` method from `config/loader`. The only argument to the function is a specification that basically tells the loader how to find, unmarshal and validate the configuration, and in case the configuration is somehow broken, how to prompt the user to insert the information required.
 
-The spec has two methods among others, `GlobalConfig()` and `LocalConfig()`, which both return a `ConfigContainer`. These containers represent the logic specific to either the global or local configuration file. When one of these functions returns `nil`, it means the the spec is not interested in the configuration file of the given type and the loading procedure is skipped.
+The spec has two methods among others, `GlobalConfig()` and `LocalConfig()`, which both return a `ConfigContainer`. These containers represent the logic specific to either the global or local configuration file. When one of these functions returns `nil`, it means the the spec is not interested in the configuration file of the given type and the loading procedure is skipped for that particular configuration file.
 
 ### How to Find ###
 
@@ -12,4 +12,20 @@ Every spec specifies a configuration key, which is usually equal to the module I
 
 ### How to Unmarshal ###
 
-By default the loader will use the spec object itself for unmarshalling, i.e. it will fill the spec object itself with the data as found in the configuration section for the given key. The spec can
+By default the loader will use the `ConfigContainer` object itself for unmarshalling, i.e. it will fill the object itself with the data as found in the configuration section for the given key. The container can, though, implement `Unmarshaller` interface to implement some custom logic.
+
+### How to Validate ###
+
+After unmarshalling, the config container is validated. That by default means that all public fields have to set to a non-zero value. This procedure can be again customized by implementing `Validator` interface.
+
+### But the Data is Broken! ###
+
+In case the section for the given key is missing or is invalid, the loader uses another method from the config container, `PromptUserForConfig`, which is expected to prompt the user for necessary data and fill the config container itself. The loader then takes care of marshalling the container and storing it in the given configuration file.
+
+### How to Marshal ###
+
+The loader by default just takes the config container and marshals it and stores the result in the configuration section for the given config key. Marshalling can be again customized by implementing `Marshaller` interface for the given config container.
+
+### Modules ###
+
+When handling modules, the loader also sets the active module ID for the given module kind.
