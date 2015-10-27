@@ -46,8 +46,8 @@ The review process is following:
 1. Open an unchecked commit from the commit checklist.
 2. In case there is an issue found, use `!mustfix` to open a review blocker. See the daemon section at the bottom to understand how `!mustfix` works.
 3. Once the review is done for the given commit, check the commit in the checklist. This doesn't mean that the commit is accepted in this case, but merely that it has been reviewed. The open issues are listed in the review blocker checklist.
-4. Once a review blocker is fixed, it is checked in the blocker list by the commit author. The reviewer will review the commit fixing the blocker and in case there are still issues, they can open additional review blockers.
-4. Once all commits are reviewed and all review blockers fixed, close the review issue.
+4. When a review blocker is fixed, the committer should let the reviewer know. The reviewer then checks the item in the list when they are happy with the fix.
+5. Once all commits are reviewed and all review blockers fixed, close the review issue.
 
 #### Review Process Caveats ###
 
