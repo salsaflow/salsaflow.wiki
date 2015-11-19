@@ -1,0 +1,1 @@
+`NOOP` (`salsaflow.modules.codereview.noop`) is a special module that simply doesn't do anything. It is useful in case you just want to use SF to insert commit message tags during `review post` while not creating any review requests at all.
