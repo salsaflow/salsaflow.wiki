@@ -23,9 +23,9 @@ Implemented       | label:implemented
 Reviewed          | label:reviewed
                   |   (label:implemented removed by the daemon)
                   |   (label:reviewed added by the daemon)
-Passed Testing    | label:"passed testing"
+Passed Testing    | label:"qa+"
                   |   (label added manually by the QA team)
-Failed Testing    | label:"failed testing"
+Failed Testing    | label:"qa-"
                   |   (label added manually by the QA team)
                   |   (then moved to Being Implemented by the daemon)
 Staged            | label:staged
